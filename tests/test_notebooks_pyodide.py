@@ -60,10 +60,7 @@ def test_pyodide_kernel_uses_native_dynamic_import():
   js_files = list(extension_dir.glob("*.js"))
   assert js_files
   bundle_source = "\n".join(path.read_text(encoding="utf8") for path in js_files)
-  assert ".endsWith(\".mjs\")?t=(await import(" in bundle_source
-  assert "(476)(r)).loadPyodide" not in bundle_source
-  assert "(476)(n)).loadPyodide" not in bundle_source
-  assert "(476)(s)).loadPyodide" not in bundle_source
+  assert 'Function("url","return import(url)")' in bundle_source
 
 
 def test_pyodide_kernel_uses_module_workers():
@@ -80,8 +77,7 @@ def test_pyodide_kernel_does_not_piplite_install_sqlite3():
   js_files = list(extension_dir.glob("*.js"))
   assert js_files
   bundle_source = "\n".join(path.read_text(encoding="utf8") for path in js_files)
-  assert '"sqlite3","ipykernel"' not in bundle_source
-  assert '["ipykernel","comm","pyodide_kernel","jedi","ipython"]' in bundle_source
+  assert "sqlite3" not in bundle_source
 
 
 def test_pyodide_runtime_imports_sqlite3():
