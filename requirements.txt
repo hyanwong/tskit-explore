@@ -1,11 +1,12 @@
 # Core modules (mandatory)
-jupyterlite-core>=0.7.6,<1
-jupyterlab~=4.5.7
-notebook~=7.5.6
+# Keep these versions aligned with the jupyterlite-pyodide-kernel compatibility matrix.
+jupyterlite-core>=0.8,<0.9
+jupyterlab~=4.6.0
+notebook~=7.6.0
 
 
 # Python kernel (optional)
-jupyterlite-pyodide-kernel>=0.7.2,<1
+jupyterlite-pyodide-kernel>=0.8.6,<0.9
 
 
 # JupyterLab: Fasta file renderer (optional)
