@@ -39,7 +39,6 @@ paths = []
 for root in [
     Path("content"),
     Path("pyodide-custom-recipes"),
-    Path("repl"),
     Path("tskit-launcher/src"),
     Path("tskit-launcher/style"),
 ]:

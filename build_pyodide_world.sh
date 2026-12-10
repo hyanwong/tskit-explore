@@ -12,7 +12,7 @@ set -euo pipefail
 #
 # This script clones/updates pyodide-recipes into _pyodide-recipes/,
 # builds recipes into _pyodide-recipes/repodata, copies in the Pyodide
-# runtime, then replaces this repo's pyodide/ directory with that output.
+# runtime, then replaces this repo's static/pyodide/ directory with that output.
 
 THIS_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_PYODIDE_DIR="${THIS_REPO_ROOT}/static/pyodide"
@@ -190,7 +190,7 @@ print(f"Pruned {removed} unused files from {pyodide_dir}")
 PY
 
 echo
-echo "Done. The pyodide/ directory now holds the rebuilt world."
+echo "Done. The static/pyodide/ directory now holds the rebuilt world."
 echo "Rebuild the site with:"
 echo "  cd \"${THIS_REPO_ROOT}\""
 echo "  ./build.sh"

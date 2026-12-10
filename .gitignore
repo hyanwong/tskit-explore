@@ -3,3 +3,11 @@ env
 content/.ipynb_checkpoints
 content/__pycache__
 content/.jupyter
+# Build outputs
+dist/
+static/pyodide/
+_pyodide-recipes/
+.conda-envs/
+content-hash.txt
+__pycache__/
+.jupyterlite.doit.db

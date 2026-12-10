@@ -15,11 +15,6 @@ if [ -d "${ROOT_DIR}/dist" ]; then
 fi
 
 # Pyodide runtime + wheels copied from pyodide-recipes
-if [ -d "${ROOT_DIR}/pyodide" ]; then
-  echo "  - Removing legacy pyodide/ (root-level)"
-  rm -rf "${ROOT_DIR}/pyodide"
-fi
-
 if [ -d "${ROOT_DIR}/static/pyodide" ]; then
   echo "  - Removing static/pyodide/"
   rm -rf "${ROOT_DIR}/static/pyodide"
@@ -34,19 +29,6 @@ fi
 if [ -d "${ROOT_DIR}/_pyodide-recipes/build-logs" ]; then
   echo "  - Removing _pyodide-recipes/build-logs/ (best effort)"
   rm -rf "${ROOT_DIR}/_pyodide-recipes/build-logs" || echo "      (could not remove build-logs; check permissions)"
-fi
-
-# Any locally built Pyodide wheels sitting at the repo root (e.g. tskit)
-TSKIT_WHEEL_PATTERN="${ROOT_DIR}/tskit-"*"pyodide_2025_0_wasm32.whl"
-shopt -s nullglob
-TSKIT_WHEELS=( ${TSKIT_WHEEL_PATTERN} )
-shopt -u nullglob
-if [ "${#TSKIT_WHEELS[@]}" -gt 0 ]; then
-  echo "  - Removing local Pyodide tskit wheels:"
-  for w in "${TSKIT_WHEELS[@]}"; do
-    echo "      * ${w##${ROOT_DIR}/}"
-    rm -f "${w}"
-  done
 fi
 
 echo "Done. You can now run:"
