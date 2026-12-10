@@ -59,16 +59,5 @@ npm = ["npm"]
 source_dir = "src"
 build_dir = "tskit_launcher/labextension"
 
-[tool.jupyter-releaser.options]
-version_cmd = "hatch version"
-
-[tool.jupyter-releaser.hooks]
-before-build-npm = [
-    "python -m pip install 'jupyterlab>=4.5.7,<5'",
-    "npm install",
-    "npm run build:prod"
-]
-before-build-python = ["npm run clean:all"]
-
 [tool.check-wheel-contents]
 ignore = ["W002"]

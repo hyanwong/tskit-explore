@@ -7,9 +7,9 @@
         "jupyterlab",
         "jupyterlab-extension"
     ],
-    "homepage": "n/a",
+    "homepage": "https://github.com/tskit-dev/tskit-explore",
     "bugs": {
-        "url": "n/a/issues"
+        "url": "https://github.com/tskit-dev/tskit-explore/issues"
     },
     "license": "BSD-3-Clause",
     "author": {
@@ -26,7 +26,7 @@
     "style": "style/index.css",
     "repository": {
         "type": "git",
-        "url": "n/a.git"
+        "url": "https://github.com/tskit-dev/tskit-explore.git"
     },
     "scripts": {
         "build": "npm run build:lib && npm run build:labextension:dev",
@@ -36,52 +36,19 @@
         "build:lib": "tsc --sourceMap",
         "build:lib:prod": "tsc",
         "clean": "npm run clean:lib",
-        "clean:lib": "rimraf lib tsconfig.tsbuildinfo",
-        "clean:lintcache": "rimraf .eslintcache .stylelintcache",
-        "clean:labextension": "rimraf tskit_launcher/labextension tskit_launcher/_version.py",
-        "clean:all": "npm run clean:lib && npm run clean:labextension && npm run clean:lintcache",
-        "eslint": "npm run eslint:check -- --fix",
-        "eslint:check": "eslint . --cache --ext .ts,.tsx",
-        "install:extension": "npm run build",
-        "lint": "npm run stylelint && npm run prettier && npm run eslint",
-        "lint:check": "npm run stylelint:check && npm run prettier:check && npm run eslint:check",
-        "prettier": "npm run prettier:base -- --write --list-different",
-        "prettier:base": "prettier \"**/*{.ts,.tsx,.js,.jsx,.css,.json,.md}\"",
-        "prettier:check": "npm run prettier:base -- --check",
-        "stylelint": "npm run stylelint:check -- --fix",
-        "stylelint:check": "stylelint --cache \"style/**/*.css\"",
-        "watch": "run-p watch:src watch:labextension",
-        "watch:src": "tsc -w --sourceMap",
-        "watch:labextension": "jupyter labextension watch ."
+        "clean:lib": "rm -rf lib tsconfig.tsbuildinfo",
+        "clean:labextension": "rm -rf tskit_launcher/labextension tskit_launcher/_version.py",
+        "clean:all": "npm run clean:lib && npm run clean:labextension",
+        "install:extension": "npm run build"
     },
     "dependencies": {
         "@jupyterlab/application": "^4.5.7",
-        "@jupyterlab/apputils": "^4.6.7",
-        "@jupyterlab/launcher": "^4.5.7"
+        "@jupyterlab/launcher": "^4.5.7",
+        "@lumino/widgets": "^2.7.5"
     },
     "devDependencies": {
         "@jupyter/builder": "^1.3.1",
-        "@types/json-schema": "^7.0.11",
-        "@types/react": "^19.2.15",
-        "@types/react-addons-linked-state-mixin": "^0.14.22",
-        "@typescript-eslint/eslint-plugin": "^8.59.4",
-        "@typescript-eslint/parser": "^8.59.4",
-        "css-loader": "^7.1.4",
-        "eslint": "^8.36.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-prettier": "^5.5.5",
-        "npm-run-all2": "^8.0.4",
-        "prettier": "^3.8.3",
-        "rimraf": "^6.1.3",
-        "source-map-loader": "^5.0.0",
-        "style-loader": "^4.0.0",
-        "stylelint": "^17.11.1",
-        "stylelint-config-recommended": "^18.0.0",
-        "stylelint-config-standard": "^40.0.0",
-        "stylelint-csstree-validator": "^4.0.0",
-        "stylelint-prettier": "^5.0.3",
-        "typescript": "^5.6.3",
-        "yjs": "^13.6.30"
+        "typescript": "^5.6.3"
     },
     "sideEffects": [
         "style/*.css",
@@ -98,89 +65,6 @@
             "@jupyterlab/launcher-extension",
             "@jupyterlab/launcher-extension:plugin"
         ]
-    },
-    "eslintIgnore": [
-        "node_modules",
-        "dist",
-        "coverage",
-        "**/*.d.ts"
-    ],
-    "eslintConfig": {
-        "extends": [
-            "eslint:recommended",
-            "plugin:@typescript-eslint/eslint-recommended",
-            "plugin:@typescript-eslint/recommended",
-            "plugin:prettier/recommended"
-        ],
-        "parser": "@typescript-eslint/parser",
-        "parserOptions": {
-            "project": "tsconfig.json",
-            "sourceType": "module"
-        },
-        "plugins": [
-            "@typescript-eslint"
-        ],
-        "rules": {
-            "@typescript-eslint/naming-convention": [
-                "error",
-                {
-                    "selector": "interface",
-                    "format": [
-                        "PascalCase"
-                    ],
-                    "custom": {
-                        "regex": "^I[A-Z]",
-                        "match": true
-                    }
-                }
-            ],
-            "@typescript-eslint/no-unused-vars": [
-                "warn",
-                {
-                    "args": "none"
-                }
-            ],
-            "@typescript-eslint/no-explicit-any": "off",
-            "@typescript-eslint/no-namespace": "off",
-            "@typescript-eslint/no-use-before-define": "off",
-            "curly": [
-                "error",
-                "all"
-            ],
-            "eqeqeq": "error",
-            "prefer-arrow-callback": "error"
-        }
-    },
-    "prettier": {
-        "singleQuote": true,
-        "trailingComma": "none",
-        "arrowParens": "avoid",
-        "endOfLine": "auto",
-        "overrides": [
-            {
-                "files": "package.json",
-                "options": {
-                    "tabWidth": 4
-                }
-            }
-        ]
-    },
-    "stylelint": {
-        "extends": [
-            "stylelint-config-recommended",
-            "stylelint-config-standard",
-            "stylelint-prettier/recommended"
-        ],
-        "plugins": [
-            "stylelint-csstree-validator"
-        ],
-        "rules": {
-            "csstree/validator": true,
-            "property-no-vendor-prefix": null,
-            "selector-class-pattern": "^([a-z][A-z\\d]*)(-[A-z\\d]+)*$",
-            "selector-no-vendor-prefix": null,
-            "value-no-vendor-prefix": null
-        }
     },
     "overrides": {
         "sanitize-html": "2.17.4"
